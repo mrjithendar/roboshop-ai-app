@@ -18,11 +18,9 @@ spec:
     spec:
       enableServiceLinks: false
       automountServiceAccountToken: false
-      imagePullSecrets:
-      - name: harbor-pull   # robot$k8s-pull: tools deploy/minikube/harbor/registry.py pull-secrets
       containers:
       - name: shipping-service
-        image: registry.jithendar.com/jithendar/roboshop-shipping:latest
+        image: ghcr.io/mrjithendar/roboshop-shipping:latest
         imagePullPolicy: Always
         env:
         - name: SHIPPING_APP_PASSWORD

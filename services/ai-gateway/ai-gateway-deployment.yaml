@@ -21,11 +21,9 @@ spec:
         fsGroup: 1000
       enableServiceLinks: false
       automountServiceAccountToken: false
-      imagePullSecrets:
-      - name: harbor-pull   # robot$k8s-pull: tools deploy/minikube/harbor/registry.py pull-secrets
       containers:
       - name: ai-gateway
-        image: registry.jithendar.com/jithendar/roboshop-ai-gateway:latest
+        image: ghcr.io/mrjithendar/roboshop-ai-gateway:latest
         imagePullPolicy: Always
         env:
         - name: MONGO_APP_PASSWORD

@@ -57,6 +57,8 @@ jobs:
   publish:
     needs: test
     uses: ./.github/workflows/publish-image.yml
-    secrets: inherit
+    permissions:
+      contents: read
+      packages: write
     with:
       service: currency-service

@@ -21,11 +21,9 @@ spec:
         runAsGroup: 1000
         runAsNonRoot: true
         fsGroup: 1000
-      imagePullSecrets:
-      - name: harbor-pull   # robot$k8s-pull: tools deploy/minikube/harbor/registry.py pull-secrets
       containers:
       - name: user-service
-        image: registry.jithendar.com/jithendar/roboshop-user-service:latest
+        image: ghcr.io/mrjithendar/roboshop-user-service:latest
         imagePullPolicy: Always
         env:
         - name: SUPERADMIN_EMAIL

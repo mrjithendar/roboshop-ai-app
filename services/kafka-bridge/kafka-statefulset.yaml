@@ -39,8 +39,6 @@ spec:
         volumeMounts:
         - name: data
           mountPath: /data
-      imagePullSecrets:
-      - name: harbor-pull   # robot$k8s-pull: tools deploy/minikube/harbor/registry.py pull-secrets
       containers:
       - name: kafka
         image: apache/kafka:4.1.2
@@ -113,7 +111,7 @@ spec:
         envFrom:
         - configMapRef:
             name: roboshop-config
-        image: registry.jithendar.com/jithendar/roboshop-kafka-bridge:latest
+        image: ghcr.io/mrjithendar/roboshop-kafka-bridge:latest
         imagePullPolicy: Always
         env:
         - name: RABBITMQ_PASSWORD

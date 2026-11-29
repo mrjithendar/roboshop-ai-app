@@ -29,6 +29,8 @@ jobs:
   publish:
     needs: verify
     uses: ./.github/workflows/publish-image.yml
-    secrets: inherit
+    permissions:
+      contents: read
+      packages: write
     with:
       service: user-service

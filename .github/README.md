@@ -2,8 +2,8 @@
 
 Each `ci-<service>.yml` runs on a push to any branch that changes its service directory or its own
 workflow file. It runs the service's tests (where it has them) and calls `publish-image.yml` (with
-`secrets: inherit`), which always builds the image. Only a push to the default branch logs in to
-Harbor and pushes `:latest`; other branches (feature, Dependabot) build without pushing, so they
+`packages: write`), which always builds the image. Only a push to the default branch logs in to
+ghcr.io and pushes `:latest`; other branches (feature, Dependabot) build without pushing, so they
 never replace the image mk4 runs.
 The reusable publisher is deliberately excluded from push path filters: adding a
 service to its allowlist must not trigger builds of every unrelated service.
@@ -20,9 +20,8 @@ service workflow files and may therefore trigger one final round of builds.
 
 ## Deployment configuration
 
-The publisher pushes `registry.jithendar.com/jithendar/roboshop-<service>:latest`, matching the deployment
-manifests. It needs the repository secrets `HARBOR_USERNAME` and `HARBOR_PASSWORD` (robot
-`robot$jithendar+roboshop-ai`, from the tools repository's `deploy/minikube/harbor/registry.py ci-robots`).
+The publisher pushes `ghcr.io/mrjithendar/roboshop-<service>:latest`, matching the deployment manifests, with the
+run's own `GITHUB_TOKEN`. There is no registry secret.
 It runs on the mk4 runner scale set (`runs-on: mk4`, arm64 like the mk4 nodes) and builds `linux/arm64`.
 
 When manually running Deploy-Minikube, select the kubeconfig context with

@@ -97,7 +97,7 @@ npm run frontend:build
 npm test
 ```
 
-Full tests require the documented language dependencies and local integration services; see [test instructions](tests/README.md). Per-service CI builds and pushes images to Harbor; see [Images in Harbor](#images-in-harbor).
+Full tests require the documented language dependencies and local integration services; see [test instructions](tests/README.md). Per-service CI builds and pushes images to GitHub's container registry; see [Images](#images).
 
 The gateway’s durable JSON order ledger remains single-writer: keep one gateway replica and back up its volume alongside MongoDB and PostgreSQL. This Minikube configuration is a development sandbox, not a highly available production deployment.
 
@@ -112,18 +112,15 @@ assistant on every storefront page and supports embedding on other websites.
 It builds as `roboshop-moks:local`. Scale `deployment/moks` to zero to hide
 it without disabling the storefront. See its README for embedding and configuration.
 
-### Images in Harbor
+### Images
 
-Every service image is `registry.jithendar.com/jithendar/roboshop-<service>:latest` (`roboshop-shipping` for
-shipping-service), its only tag. Each service's CI workflow (`.github/workflows/ci-<service>.yml`, which calls
-`publish-image.yml`) builds it on pushes to `master` and pushes it to Harbor as robot `robot$jithendar+roboshop-ai`,
-with repository secrets `HARBOR_USERNAME` and `HARBOR_PASSWORD` set by the tools repository
-(`deploy/minikube/harbor/registry.py ci-robots`). Build one service with **Actions → service image → Run workflow**.
+Every service image is `ghcr.io/mrjithendar/roboshop-<service>:latest` (`roboshop-shipping` for shipping-service), its
+only tag. Each service's CI workflow (`.github/workflows/ci-<service>.yml`, which calls `publish-image.yml`) builds it
+on pushes to `master` and pushes it with the run's own `GITHUB_TOKEN`; there is no registry secret. Build one service
+with **Actions → service image → Run workflow**.
 
-Pods pull with the Secret `harbor-pull` (read-only robot `robot$k8s-pull`, never expires), named in every
-workload's `imagePullSecrets`. Create it in the cluster's `roboshop-ai` namespace before syncing:
-`python3 deploy/minikube/harbor/registry.py pull-secrets --context <context> --namespace roboshop-ai` (miniKube
-repository). Every workload runs `:latest` with `imagePullPolicy: Always`; restart it to pick up a new build.
+The packages are public, so pods need no pull secret. Every workload runs `:latest` with `imagePullPolicy: Always`;
+restart it to pick up a new build.
 
 ### Kafka analytics stream
 

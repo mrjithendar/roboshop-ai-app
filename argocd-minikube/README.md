@@ -31,9 +31,7 @@ Differences from `argocd-eks`:
 
 ## Prerequisites
 
-- **`harbor-pull`.** Every service pulls `registry.jithendar.com/jithendar/roboshop-*:latest`. From the miniKube
-  checkout: `python3 deploy/minikube/harbor/registry.py pull-secrets --namespace roboshop-ai` (asks for the
-  `robot$k8s-pull` secret).
+- **Images.** Every service pulls `ghcr.io/mrjithendar/roboshop-*:latest`, a public package: no pull secret.
 - **`redis-roboshop-credentials`.** Written into `roboshop-ai` by Terraform in the miniKube checkout
   (`redis_tenants.roboshop` in `vars/mk4.tfvars`); cart-service and shipping-service read host, port, username,
   password and db from it. Their images must include `REDIS_USERNAME`/`REDIS_DB` support (cart `server.py`,
@@ -48,7 +46,7 @@ Differences from `argocd-eks`:
 ```bash
 kubectl --context mk4 apply -k argocd-minikube
 argocd app sync argocd/roboshop-config
-# create harbor-pull and roboshop-secrets (Prerequisites), then:
+# create roboshop-secrets (Prerequisites), then:
 argocd app sync argocd/roboshop-mongodb argocd/roboshop-postgres argocd/roboshop-rabbitmq \
   argocd/roboshop-kafka-bridge
 argocd app sync --project roboshop

@@ -21,13 +21,12 @@ Every Application syncs automatically with `selfHeal`, never prunes, and has no 
 - The edge routing table, VirtualService `istio-ingress/jithendar-com`, delegates `/roboshop` to
   `roboshop-ai/roboshop`. That is the VirtualService in `apps/routing`.
 - Secrets in `roboshop-ai`, which Argo CD does not manage (the project denies Secrets):
-  - `harbor-pull`: pulls from `registry.jithendar.com`.
   - `roboshop-secrets`
   - `redis-roboshop-credentials`: the shared Valkey `valkey-master.redis`, ACL user `roboshop`, db 6, written by
     Terraform.
-- **arm64 images.** Every `registry.jithendar.com/jithendar/roboshop-*:latest` image must include `linux/arm64`;
+- **arm64 images.** Every `ghcr.io/mrjithendar/roboshop-*:latest` image must include `linux/arm64`;
   otherwise its pods fail with `exec format error`. Check with
-  `docker buildx imagetools inspect registry.jithendar.com/jithendar/roboshop-web:latest`.
+  `docker buildx imagetools inspect ghcr.io/mrjithendar/roboshop-web:latest`.
 - **Git.** Every source is read from `master`, so this directory must be pushed before applying.
 
 ## Deploy

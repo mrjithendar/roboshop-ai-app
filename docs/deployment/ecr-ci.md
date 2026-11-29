@@ -1,4 +1,4 @@
-> **Superseded:** images now go to Harbor, not ECR (`publish-image.yml`, README "Images in Harbor"). This page
+> **Superseded:** images now go to ghcr.io, not ECR (`publish-image.yml`, README "Images"). This page
 > is kept as history.
 
 > Deployment-script cleanup: imperative application deployment commands in this

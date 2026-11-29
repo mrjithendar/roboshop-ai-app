@@ -13,6 +13,8 @@ permissions:
 jobs:
   publish:
     uses: ./.github/workflows/publish-image.yml
-    secrets: inherit
+    permissions:
+      contents: read
+      packages: write
     with:
       service: moks

@@ -25,11 +25,9 @@ spec:
         runAsGroup: 101
         seccompProfile:
           type: RuntimeDefault
-      imagePullSecrets:
-      - name: harbor-pull   # robot$k8s-pull: tools deploy/minikube/harbor/registry.py pull-secrets
       containers:
       - name: web
-        image: registry.jithendar.com/jithendar/roboshop-web:latest
+        image: ghcr.io/mrjithendar/roboshop-web:latest
         imagePullPolicy: Always
         env:
         # The Istio gateway strips /roboshop; HTML attributes are rewritten back to it.

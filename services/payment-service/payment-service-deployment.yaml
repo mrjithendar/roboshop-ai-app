@@ -18,11 +18,9 @@ spec:
     spec:
       enableServiceLinks: false
       automountServiceAccountToken: false
-      imagePullSecrets:
-      - name: harbor-pull   # robot$k8s-pull: tools deploy/minikube/harbor/registry.py pull-secrets
       containers:
       - name: payment-service
-        image: registry.jithendar.com/jithendar/roboshop-payment-service:latest
+        image: ghcr.io/mrjithendar/roboshop-payment-service:latest
         imagePullPolicy: Always
         env:
         - name: PAYMENT_SERVICE_TOKEN
